@@ -92,6 +92,17 @@
     if (simBtn) simBtn.classList.toggle("active", currentView === "simulado");
     if (mathBtn) mathBtn.classList.toggle("active", currentView === "mathgame");
 
+    document.querySelectorAll("#mobile-bottom-nav [data-bottom-nav]").forEach(function (btn) {
+      var target = btn.getAttribute("data-bottom-nav");
+      var isActive = false;
+      if (target === "home") isActive = currentView === "home";
+      else if (target === "notebook") isActive = currentView === "notebook" || currentView === "topic";
+      else if (target === "qconcursos") isActive = currentView === "qconcursos";
+      else if (target === "flashcards") isActive = currentView === "flashcards";
+      else if (target === "more") isActive = currentView === "provas" || currentView === "simulado" || currentView === "mathgame";
+      btn.classList.toggle("active", isActive);
+    });
+
     var pct = totalTopics > 0 ? Math.round((totalStudied / totalTopics) * 100) : 0;
     var labelEl = document.getElementById("overall-progress-label");
     var fillEl = document.getElementById("overall-progress-fill");
@@ -230,6 +241,20 @@
     bindNav("btn-open-provas", "provas");
     bindNav("btn-open-simulado", "simulado");
     bindNav("btn-open-mathgame", "mathgame");
+
+    document.querySelectorAll("#mobile-bottom-nav [data-bottom-nav]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var target = btn.getAttribute("data-bottom-nav");
+        if (target === "more") {
+          openMobileSidebar();
+          return;
+        }
+        currentView = target;
+        closeMobileSidebar();
+        renderApp();
+        window.scrollTo(0, 0);
+      });
+    });
 
     var brandEl = document.querySelector(".sidebar-brand");
     if (brandEl) {
