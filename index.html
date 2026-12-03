@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light" data-section="home">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caderno CFS PMESP • Resumos, Mapas Mentais &amp; Questões</title>
+  <link rel="stylesheet" href="app/css/style.css">
+  <link rel="stylesheet" href="app/css/mindmap.css">
+  <link rel="stylesheet" href="app/css/quiz.css">
+  <link rel="stylesheet" href="app/css/flashcards.css">
+  <link rel="stylesheet" href="app/css/provas.css">
+  <link rel="stylesheet" href="app/css/simulado.css">
+  <link rel="stylesheet" href="app/css/mathgame.css">
+  <link rel="stylesheet" href="app/css/sections.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Backdrop mobile -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Navegação Principal">
+      <div class="sidebar-brand">
+        <div class="brand-badge" aria-hidden="true">PM</div>
+        <div>
+          <h1 class="brand-title">Caderno CFS PMESP</h1>
+          <p class="brand-subtitle">Foco VUNESP &amp; FGV</p>
+        </div>
+        <button id="btn-close-sidebar" class="icon-btn mobile-only" type="button" aria-label="Fechar menu">✕</button>
+      </div>
+
+      <nav class="sidebar-nav-groups" aria-label="Seções do aplicativo">
+        <div class="sidebar-group">
+          <div class="sidebar-group-label">Visão Geral</div>
+          <button id="btn-open-home" class="qbank-nav-btn" data-nav-color="home" type="button">
+            <span class="nav-icon-badge badge-home" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+            </span>
+            <span class="nav-label">Início / Painel</span>
+          </button>
+        </div>
+
+        <div class="sidebar-group">
+          <div class="sidebar-group-label">Estudo</div>
+          <button id="btn-open-notebook" class="qbank-nav-btn" data-nav-color="notebook" type="button">
+            <span class="nav-icon-badge badge-notebook" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>
+            </span>
+            <span class="nav-label">Meu Caderno</span>
+            <span id="sidebar-nbcount" class="pill-count">0/0</span>
+          </button>
+
+          <button id="btn-open-flashcards" class="qbank-nav-btn" data-nav-color="flashcards" type="button">
+            <span class="nav-icon-badge badge-flashcards" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 6V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/></svg>
+            </span>
+            <span class="nav-label">Flashcards</span>
+            <span id="sidebar-fccount" class="pill-count">0</span>
+          </button>
+        </div>
+
+        <div class="sidebar-group">
+          <div class="sidebar-group-label">Prática &amp; Provas</div>
+          <button id="btn-open-qconcursos" class="qbank-nav-btn" data-nav-color="qconcursos" type="button">
+            <span class="nav-icon-badge badge-qconcursos" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </span>
+            <span class="nav-label">Caderno de Questões</span>
+            <span id="sidebar-qcount" class="pill-count">0</span>
+          </button>
+
+          <button id="btn-open-provas" class="qbank-nav-btn" data-nav-color="provas" type="button">
+            <span class="nav-icon-badge badge-provas" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            </span>
+            <span class="nav-label">Provas Anteriores</span>
+            <span id="sidebar-examcount" class="pill-count">0</span>
+          </button>
+
+          <button id="btn-open-simulado" class="qbank-nav-btn" data-nav-color="simulado" type="button">
+            <span class="nav-icon-badge badge-simulado" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M9 2h6"/><path d="M12 2v3"/></svg>
+            </span>
+            <span class="nav-label">Modo Simulado</span>
+            <span class="pill-count">60q</span>
+          </button>
+
+          <button id="btn-open-mathgame" class="qbank-nav-btn" data-nav-color="mathgame" type="button">
+            <span class="nav-icon-badge badge-mathgame" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </span>
+            <span class="nav-label">Jogo Rápido</span>
+            <span class="pill-count">Jogo</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="overall-progress">
+          <div class="progress-row">
+            <span>Progresso Geral</span>
+            <strong id="overall-progress-label">0%</strong>
+          </div>
+          <div class="progress-bar">
+            <div id="overall-progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btn-open-sidebar" class="icon-btn mobile-only" type="button" aria-label="Abrir menu">☰</button>
+          <span id="topbar-section-icon" class="topbar-section-icon" aria-hidden="true"></span>
+          <div id="breadcrumb" class="breadcrumb">Início • Painel CFS PMESP</div>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-theme-toggle" class="btn-ghost" type="button" aria-label="Alternar tema claro e escuro">
+            <span id="theme-icon" aria-hidden="true">🌙</span>
+            <span id="theme-label">Escuro</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="app-main" class="main-content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Scripts clássicos (100% compatível com abertura local via file:// e hospedagem estática) -->
+  <script defer src="app/data/edital.js"></script>
+  <script defer src="app/data/portugues-topics.js"></script>
+  <script defer src="app/data/rl-topics.js"></script>
+  <script defer src="app/data/direito-topics.js"></script>
+  <script defer src="app/data/pop-topics.js"></script>
+  <script defer src="app/data/portugues-questoes.js"></script>
+  <script defer src="app/data/banco-edital-questoes.js"></script>
+  <script defer src="app/data/flashcards-base.js"></script>
+  <script defer src="app/data/provas.js"></script>
+  <script defer src="app/js/state.js"></script>
+  <script defer src="app/js/importer.js"></script>
+  <script defer src="app/js/render-home.js"></script>
+  <script defer src="app/js/render-notebook.js"></script>
+  <script defer src="app/js/render-study.js"></script>
+  <script defer src="app/js/render-quiz.js"></script>
+  <script defer src="app/js/render-flashcards.js"></script>
+  <script defer src="app/js/render-provas.js"></script>
+  <script defer src="app/js/render-simulado.js"></script>
+  <script defer src="app/js/render-mathgame.js"></script>
+  <script defer src="app/js/main.js"></script>
+</body>
+</html>

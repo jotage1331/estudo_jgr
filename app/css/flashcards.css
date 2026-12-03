@@ -1,0 +1,215 @@
+/* ===========================================================
+   FLASHCARDS — Revisão Ativa 3D (Frente / Verso)
+   =========================================================== */
+
+.fc-stage {
+  max-width: 720px;
+  margin: 0 auto 20px;
+}
+
+.fc-progress-bar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.fc-card-wrapper {
+  perspective: 1200px;
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+
+.fc-card-inner {
+  position: relative;
+  width: 100%;
+  min-height: 290px;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.fc-card-wrapper.flipped .fc-card-inner {
+  transform: rotateY(180deg);
+}
+
+.fc-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 26px 28px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.fc-face-front {
+  transform: rotateY(0deg);
+}
+
+.fc-face-back {
+  transform: rotateY(180deg);
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+[data-theme="dark"] .fc-face-back {
+  color-scheme: light;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-subtle: #64748b;
+  --primary: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --primary-border: #bfdbfe;
+  --success: #15803d;
+  --success-soft: #f0fdf4;
+  --warning: #b45309;
+  --warning-soft: #fffbeb;
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--text);
+}
+
+.fc-face-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-subtle);
+}
+
+.fc-face-back .fc-face-top {
+  color: var(--primary);
+}
+
+.fc-face-content {
+  margin: 18px 0;
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.55;
+  white-space: pre-line;
+  text-align: center;
+}
+
+.fc-face-back .fc-face-content {
+  font-size: 1.02rem;
+  text-align: left;
+  font-weight: 500;
+}
+
+.fc-face-hint {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-subtle);
+}
+
+.fc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.fc-eval-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-review {
+  background: var(--warning-soft);
+  border: 1.5px solid var(--warning);
+  color: var(--warning);
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.btn-mastered {
+  background: var(--success-soft);
+  border: 1.5px solid var(--success);
+  color: var(--success);
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.fc-status-tag {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.fc-status-tag.mastered {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.fc-status-tag.review {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.fc-status-tag.new {
+  background: var(--surface-alt);
+  color: var(--text-subtle);
+}
+
+.fc-face {
+  overflow-y: auto;
+}
+
+.fc-face-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.fc-source-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-strong);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.fc-source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.fc-source-link:hover {
+  text-decoration: underline;
+}
